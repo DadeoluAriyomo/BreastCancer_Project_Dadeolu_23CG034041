@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TumorSense AI - Breast Cancer Prediction</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <!-- Animated DNA Helix Background -->
+    <div class="dna-background">
+        <div class="helix helix-1"></div>
+        <div class="helix helix-2"></div>
+    </div>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="header-content">
+            <div class="logo-section">
+                <span class="dna-icon">🧬</span>
+                <h1 class="header-title">TumorSense AI</h1>
+            </div>
+            <p class="header-subtitle">Advanced Breast Cancer Prediction System</p>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <div class="container">
+        <div class="card">
+            <div class="card-header">
+                <h2>Enter Tumor Features</h2>
+                <p class="card-subtitle">Provide the following measurements for analysis</p>
+            </div>
+
+            <form method="POST" class="prediction-form">
+                <div class="input-group">
+                    <label for="radius">Radius Mean (mm)</label>
+                    <input type="number" step="any" id="radius" name="radius" placeholder="e.g., 14.5" required>
+                </div>
+
+                <div class="input-group">
+                    <label for="texture">Texture Mean (SD)</label>
+                    <input type="number" step="any" id="texture" name="texture" placeholder="e.g., 19.2" required>
+                </div>
+
+                <div class="input-group">
+                    <label for="perimeter">Perimeter Mean (mm)</label>
+                    <input type="number" step="any" id="perimeter" name="perimeter" placeholder="e.g., 91.5" required>
+                </div>
+
+                <div class="input-group">
+                    <label for="area">Area Mean (mm²)</label>
+                    <input type="number" step="any" id="area" name="area" placeholder="e.g., 654.8" required>
+                </div>
+
+                <div class="input-group">
+                    <label for="concavity">Concavity Mean (ratio)</label>
+                    <input type="number" step="any" id="concavity" name="concavity" placeholder="e.g., 0.15" required>
+                </div>
+
+                <button type="submit" class="predict-btn">
+                    <span class="btn-text">Analyze Prediction</span>
+                    <span class="btn-icon">→</span>
+                </button>
+            </form>
+
+            {% if prediction %}
+                <div class="result result-animate">
+                    <div class="result-icon">🔬</div>
+                    <div class="result-text">{{ prediction }}</div>
+                </div>
+            {% endif %}
+
+            {% if error %}
+                <div class="error error-animate">
+                    <div class="error-icon">⚠️</div>
+                    <div class="error-text">{{ error }}</div>
+                </div>
+            {% endif %}
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <p class="footer-text">
+                <strong>Educational Purpose Only</strong> | 
+                This tool is for research and educational purposes. 
+                Always consult healthcare professionals for medical advice.
+            </p>
+            <p class="footer-copyright">
+                © 2026 Dadeolu Ariyomo | Powered by Machine Learning
+            </p>
+        </div>
+    </footer>
+</body>
+</html>
