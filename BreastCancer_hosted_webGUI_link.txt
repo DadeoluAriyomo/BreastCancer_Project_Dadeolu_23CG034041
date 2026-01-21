@@ -1,0 +1,6 @@
+Name: Dadeolu AdegboyegunAriyomo
+Matric Number: 23CG034041
+Machine Learning Algorithm Used: Logistic Regression
+Model Persistence Method: Joblib
+Live URL: 
+GitHub Repository: https://github.com/DadeoluAriyomo/BreastCancer_Project_Dadeolu_23CG034041.git
